@@ -1,6 +1,6 @@
-import type { calendarEvents } from "@mailflare/plugin-sdk/host/db/schema";
+import type { calendarEvents } from "@genius/workspace-plugin-sdk/host/db/schema";
 import { buildVevent, eventZone, type FeedEvent } from "../system/lib/calendar/feed";
-import { formatIcsUtc, joinIcsLines } from "@mailflare/plugin-sdk/host/lib/calendar/ics";
+import { formatIcsUtc, joinIcsLines } from "@genius/workspace-plugin-sdk/host/lib/calendar/ics";
 import { buildVtimezone } from "../system/lib/calendar/vtimezone";
 import { feedRow, mergeCalendarBody } from "./calendar-merge";
 

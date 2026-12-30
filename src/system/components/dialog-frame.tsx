@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import type { HTMLAttributes, KeyboardEvent } from "react";
-import { useDialogFocus } from "@mailflare/plugin-sdk/host/components/use-dialog-focus";
+import { useDialogFocus } from "@genius/workspace-plugin-sdk/host/components/use-dialog-focus";
 
 type DialogFrameProps = Omit<HTMLAttributes<HTMLDivElement>, "role" | "onKeyDown"> & {
 	label: string;

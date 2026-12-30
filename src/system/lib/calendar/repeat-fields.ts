@@ -1,6 +1,6 @@
-import { dateFromZonedFields, normalizeTimeZone, zonedDateFields } from "@mailflare/plugin-sdk/host/lib/time/utils";
-import { DEFAULT_REPEAT_DAYS, normalizeCalendarRepeat, normalizeCalendarRepeatDays, parseCalendarRepeatDays, parseExcludedOccurrences } from "@mailflare/plugin-sdk/host/lib/calendar/recurrence";
-import type { CalendarRepeat } from "@mailflare/plugin-sdk/host/lib/calendar/types";
+import { dateFromZonedFields, normalizeTimeZone, zonedDateFields } from "@genius/workspace-plugin-sdk/host/lib/time/utils";
+import { DEFAULT_REPEAT_DAYS, normalizeCalendarRepeat, normalizeCalendarRepeatDays, parseCalendarRepeatDays, parseExcludedOccurrences } from "@genius/workspace-plugin-sdk/host/lib/calendar/recurrence";
+import type { CalendarRepeat } from "@genius/workspace-plugin-sdk/host/lib/calendar/types";
 
 /**
  * A calendar row keeps its repeat in two forms: the repeat_* columns for what Mailflare's editor can express, and `rrule`

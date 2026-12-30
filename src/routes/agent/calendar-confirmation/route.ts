@@ -1,14 +1,14 @@
 import { and, eq, inArray } from "drizzle-orm";
-import { getDb } from "@mailflare/plugin-sdk/host/db";
-import { calendarEvents } from "@mailflare/plugin-sdk/host/db/schema";
-import { getEnv } from "@mailflare/plugin-sdk/host/lib/cloudflare";
-import { getCurrentUser } from "@mailflare/plugin-sdk/host/lib/auth/cookies";
-import { hasValidSessionMutationOrigin } from "@mailflare/plugin-sdk/host/lib/auth/origin";
-import { calendarAccessError } from "@mailflare/plugin-sdk/host/lib/calendar/api-auth";
+import { getDb } from "@genius/workspace-plugin-sdk/host/db";
+import { calendarEvents } from "@genius/workspace-plugin-sdk/host/db/schema";
+import { getEnv } from "@genius/workspace-plugin-sdk/host/lib/cloudflare";
+import { getCurrentUser } from "@genius/workspace-plugin-sdk/host/lib/auth/cookies";
+import { hasValidSessionMutationOrigin } from "@genius/workspace-plugin-sdk/host/lib/auth/origin";
+import { calendarAccessError } from "@genius/workspace-plugin-sdk/host/lib/calendar/api-auth";
 import { readCalendarConfirmation } from "../../../system/lib/calendar/confirmation";
 import { runCalendarTool } from "../../../tools/calendar-tools";
-import { recordActivity } from "@mailflare/plugin-sdk/host/lib/activity/record";
-import { appGate } from "@mailflare/plugin-sdk/host/lib/apps/gate";
+import { recordActivity } from "@genius/workspace-plugin-sdk/host/lib/activity/record";
+import { appGate } from "@genius/workspace-plugin-sdk/host/lib/apps/gate";
 
 async function describe(env: CloudflareEnv, userId: string, name: string, input: unknown) {
 	if (name === "create_event") {

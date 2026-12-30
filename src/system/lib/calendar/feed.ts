@@ -1,5 +1,5 @@
-import { escapeIcsText, foldIcsLine, formatIcsUtc, joinIcsLines } from "@mailflare/plugin-sdk/host/lib/calendar/ics";
-import { parseCalendarRepeatDays, parseExcludedOccurrences } from "@mailflare/plugin-sdk/host/lib/calendar/recurrence";
+import { escapeIcsText, foldIcsLine, formatIcsUtc, joinIcsLines } from "@genius/workspace-plugin-sdk/host/lib/calendar/ics";
+import { parseCalendarRepeatDays, parseExcludedOccurrences } from "@genius/workspace-plugin-sdk/host/lib/calendar/recurrence";
 
 export { escapeIcsText, foldIcsLine };
 

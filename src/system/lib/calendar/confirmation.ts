@@ -1,4 +1,4 @@
-import { getServerSecret } from "@mailflare/plugin-sdk/host/lib/security/server-secret";
+import { getServerSecret } from "@genius/workspace-plugin-sdk/host/lib/security/server-secret";
 import type { CalendarToolName } from "./tool-types";
 
 /** Calendar tools that change or remove existing events; an assistant may only propose these. */

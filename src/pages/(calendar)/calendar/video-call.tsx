@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Checkbox } from "@mailflare/plugin-sdk/host/design-system";
-import { useLanguage } from "@mailflare/plugin-sdk/host/components/language-provider";
-import { authFetch } from "@mailflare/plugin-sdk/host/lib/auth/client";
+import { Checkbox } from "@genius/workspace-plugin-sdk/host/design-system";
+import { useLanguage } from "@genius/workspace-plugin-sdk/host/components/language-provider";
+import { authFetch } from "@genius/workspace-plugin-sdk/host/lib/auth/client";
 
 /** Whether the event editor may offer a video call: Video Calls is on and an administrator chose a provider. */
 export function useVideoCallsReady(): boolean {

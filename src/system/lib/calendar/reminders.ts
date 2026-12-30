@@ -1,11 +1,11 @@
 import { and, eq, gt, inArray, isNotNull, lte, or, ne, isNull, sql } from "drizzle-orm";
-import { getDb } from "@mailflare/plugin-sdk/host/db";
-import { calendarEventOverrides, calendarEvents, users } from "@mailflare/plugin-sdk/host/db/schema";
-import { isMissingColumnError } from "@mailflare/plugin-sdk/host/lib/database-errors";
-import { sendPushContent } from "@mailflare/plugin-sdk/host/lib/push/server";
-import { normalizeTimeZone } from "@mailflare/plugin-sdk/host/lib/time/utils";
+import { getDb } from "@genius/workspace-plugin-sdk/host/db";
+import { calendarEventOverrides, calendarEvents, users } from "@genius/workspace-plugin-sdk/host/db/schema";
+import { isMissingColumnError } from "@genius/workspace-plugin-sdk/host/lib/database-errors";
+import { sendPushContent } from "@genius/workspace-plugin-sdk/host/lib/push/server";
+import { normalizeTimeZone } from "@genius/workspace-plugin-sdk/host/lib/time/utils";
 import { chunkIds } from "./chunks";
-import { MAX_REMINDER_MINUTES, REMINDER_GRACE_MS, dueReminderOccurrences, formatReminderBody } from "@mailflare/plugin-sdk/host/lib/calendar/reminder-utils";
+import { MAX_REMINDER_MINUTES, REMINDER_GRACE_MS, dueReminderOccurrences, formatReminderBody } from "@genius/workspace-plugin-sdk/host/lib/calendar/reminder-utils";
 
 /** Events read per query; the run pages through all of them by id. */
 const REMINDER_BATCH = 500;

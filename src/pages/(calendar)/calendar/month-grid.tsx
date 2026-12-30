@@ -2,9 +2,9 @@
 
 import { useMemo } from "react";
 import clsx from "clsx";
-import { useLanguage } from "@mailflare/plugin-sdk/host/components/language-provider";
-import { normalizeCalendarColor } from "@mailflare/plugin-sdk/host/lib/calendar/colors";
-import { formatUserDate } from "@mailflare/plugin-sdk/host/lib/time/utils";
+import { useLanguage } from "@genius/workspace-plugin-sdk/host/components/language-provider";
+import { normalizeCalendarColor } from "@genius/workspace-plugin-sdk/host/lib/calendar/colors";
+import { formatUserDate } from "@genius/workspace-plugin-sdk/host/lib/time/utils";
 import { addDays, dateKey, EVENT_COLOR_CLASSES, formatEventRange, isPendingInvite, monthGridDates, PAST_EVENT_COLOR_CLASSES, PENDING_EVENT_CLASSES } from "./utils";
 import type { CalendarEvent } from "./types";
 

@@ -1,4 +1,4 @@
-import type { SessionUser } from "@mailflare/plugin-sdk/host/lib/auth/types";
+import type { SessionUser } from "@genius/workspace-plugin-sdk/host/lib/auth/types";
 
 export type CalendarToolContext = {
 	env: CloudflareEnv;

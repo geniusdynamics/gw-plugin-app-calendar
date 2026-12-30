@@ -1,13 +1,13 @@
 import { eq, inArray } from "drizzle-orm";
-import { getDb } from "@mailflare/plugin-sdk/host/db";
-import { calendarEventOverrides, calendarEvents } from "@mailflare/plugin-sdk/host/db/schema";
-import { getEnv } from "@mailflare/plugin-sdk/host/lib/cloudflare";
-import { authenticateApiKeyValue } from "@mailflare/plugin-sdk/host/lib/api/key-auth";
-import { calendarAccessError } from "@mailflare/plugin-sdk/host/lib/calendar/api-auth";
+import { getDb } from "@genius/workspace-plugin-sdk/host/db";
+import { calendarEventOverrides, calendarEvents } from "@genius/workspace-plugin-sdk/host/db/schema";
+import { getEnv } from "@genius/workspace-plugin-sdk/host/lib/cloudflare";
+import { authenticateApiKeyValue } from "@genius/workspace-plugin-sdk/host/lib/api/key-auth";
+import { calendarAccessError } from "@genius/workspace-plugin-sdk/host/lib/calendar/api-auth";
 import { buildCalendarFeed, type FeedOccurrenceOverride } from "../../../system/lib/calendar/feed";
 import { chunkIds } from "../../../system/lib/calendar/chunks";
-import { isOffCalendarResponse } from "@mailflare/plugin-sdk/host/lib/calendar/response-status";
-import { appGate } from "@mailflare/plugin-sdk/host/lib/apps/gate";
+import { isOffCalendarResponse } from "@genius/workspace-plugin-sdk/host/lib/calendar/response-status";
+import { appGate } from "@genius/workspace-plugin-sdk/host/lib/apps/gate";
 
 /**
  * Read-only iCalendar subscription. Google Calendar, Outlook and Apple Calendar fetch a URL without

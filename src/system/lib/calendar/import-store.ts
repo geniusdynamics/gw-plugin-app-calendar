@@ -1,10 +1,10 @@
 import { and, eq, inArray } from "drizzle-orm";
-import type { AppDatabase } from "@mailflare/plugin-sdk/host/db";
-import { calendarEvents, domains, mailboxAliases, mailboxes } from "@mailflare/plugin-sdk/host/db/schema";
-import { RequestBodyTooLargeError } from "@mailflare/plugin-sdk/host/lib/http/errors";
-import { parseIcsEventGroup } from "@mailflare/plugin-sdk/host/lib/calendar/ics-import";
-import type { CalendarImportSummary, PlannedGroup } from "@mailflare/plugin-sdk/host/lib/calendar/import-store-types";
-import { candidateIds, chunk, MAX_REQUEST_EVENTS, planCalendarImportRows, planGroupIds, ROWS_PER_INSERT, SELECT_CHUNK, STATEMENTS_PER_BATCH } from "@mailflare/plugin-sdk/host/lib/calendar/import-store-utils";
+import type { AppDatabase } from "@genius/workspace-plugin-sdk/host/db";
+import { calendarEvents, domains, mailboxAliases, mailboxes } from "@genius/workspace-plugin-sdk/host/db/schema";
+import { RequestBodyTooLargeError } from "@genius/workspace-plugin-sdk/host/lib/http/errors";
+import { parseIcsEventGroup } from "@genius/workspace-plugin-sdk/host/lib/calendar/ics-import";
+import type { CalendarImportSummary, PlannedGroup } from "@genius/workspace-plugin-sdk/host/lib/calendar/import-store-types";
+import { candidateIds, chunk, MAX_REQUEST_EVENTS, planCalendarImportRows, planGroupIds, ROWS_PER_INSERT, SELECT_CHUNK, STATEMENTS_PER_BATCH } from "@genius/workspace-plugin-sdk/host/lib/calendar/import-store-utils";
 
 const MAX_ERRORS = 20;
 

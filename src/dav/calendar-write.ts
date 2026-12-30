@@ -1,20 +1,20 @@
 import { and, eq, ne, or, sql } from "drizzle-orm";
-import { getDb } from "@mailflare/plugin-sdk/host/db";
-import { calendarEvents, davCalendarObjects, davChanges } from "@mailflare/plugin-sdk/host/db/schema";
-import { normalizeCalendarColor } from "@mailflare/plugin-sdk/host/lib/calendar/colors";
+import { getDb } from "@genius/workspace-plugin-sdk/host/db";
+import { calendarEvents, davCalendarObjects, davChanges } from "@genius/workspace-plugin-sdk/host/db/schema";
+import { normalizeCalendarColor } from "@genius/workspace-plugin-sdk/host/lib/calendar/colors";
 import { isConsistentRepeat } from "../system/lib/calendar/repeat-fields";
-import { OFF_CALENDAR_RESPONSES } from "@mailflare/plugin-sdk/host/lib/calendar/response-status";
-import { isUniqueConstraintError } from "@mailflare/plugin-sdk/host/lib/database-errors";
-import { newId } from "@mailflare/plugin-sdk/host/lib/ids";
+import { OFF_CALENDAR_RESPONSES } from "@genius/workspace-plugin-sdk/host/lib/calendar/response-status";
+import { isUniqueConstraintError } from "@genius/workspace-plugin-sdk/host/lib/database-errors";
+import { newId } from "@genius/workspace-plugin-sdk/host/lib/ids";
 import { rowsHash } from "./calendar-merge";
 import { parseCalendarObject, type EventFields } from "./calendar-parse";
 import { calendarBytes, findCalendarByName, findUidConflict } from "./calendar-store";
 import type { EventRow } from "./calendar-render";
-import { calendarCollectionId, etagFromSeq, etagSeqs } from "@mailflare/plugin-sdk/host/lib/dav/changes";
-import { BASE_HEADERS, precondition, text, XML_HEADERS } from "@mailflare/plugin-sdk/host/lib/dav/common";
-import { collectionPath, type DavContext } from "@mailflare/plugin-sdk/host/lib/dav/collections";
-import { escapeXml } from "@mailflare/plugin-sdk/host/lib/dav/xml-writer";
-import { created, failedPrecondition, insufficientStorage, MAX_CALENDAR_BYTES, readPutBody, replaced, staleGuard } from "@mailflare/plugin-sdk/host/lib/dav/writes";
+import { calendarCollectionId, etagFromSeq, etagSeqs } from "@genius/workspace-plugin-sdk/host/lib/dav/changes";
+import { BASE_HEADERS, precondition, text, XML_HEADERS } from "@genius/workspace-plugin-sdk/host/lib/dav/common";
+import { collectionPath, type DavContext } from "@genius/workspace-plugin-sdk/host/lib/dav/collections";
+import { escapeXml } from "@genius/workspace-plugin-sdk/host/lib/dav/xml-writer";
+import { created, failedPrecondition, insufficientStorage, MAX_CALENDAR_BYTES, readPutBody, replaced, staleGuard } from "@genius/workspace-plugin-sdk/host/lib/dav/writes";
 import { recordEventSaved, recordEventsDeleted } from "../system/lib/calendar/activity";
 
 /** Rows per insert: 25 bound values each, so three stay under D1's 100 bound parameters. */

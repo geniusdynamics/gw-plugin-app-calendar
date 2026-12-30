@@ -1,16 +1,16 @@
 import { NextResponse } from "next/server";
-import { getDb } from "@mailflare/plugin-sdk/host/db";
-import { hasValidSessionMutationOrigin } from "@mailflare/plugin-sdk/host/lib/auth/origin";
-import { authorizeCalendarRequest } from "@mailflare/plugin-sdk/host/lib/calendar/api-auth";
-import { normalizeCalendarColor } from "@mailflare/plugin-sdk/host/lib/calendar/colors";
+import { getDb } from "@genius/workspace-plugin-sdk/host/db";
+import { hasValidSessionMutationOrigin } from "@genius/workspace-plugin-sdk/host/lib/auth/origin";
+import { authorizeCalendarRequest } from "@genius/workspace-plugin-sdk/host/lib/calendar/api-auth";
+import { normalizeCalendarColor } from "@genius/workspace-plugin-sdk/host/lib/calendar/colors";
 import { importCalendarGroups, listOwnAddresses } from "../../../system/lib/calendar/import-store";
-import { readCalendarImportBody } from "@mailflare/plugin-sdk/host/lib/calendar/import-store-utils";
-import { recipientInviteTimeZone } from "@mailflare/plugin-sdk/host/lib/calendar/invite-store";
-import { getEnv } from "@mailflare/plugin-sdk/host/lib/cloudflare";
-import { RequestBodyTooLargeError } from "@mailflare/plugin-sdk/host/lib/http/errors";
-import { readJsonBody } from "@mailflare/plugin-sdk/host/lib/http/request";
-import { getRequestTimeZone } from "@mailflare/plugin-sdk/host/lib/time/utils";
-import { appGate } from "@mailflare/plugin-sdk/host/lib/apps/gate";
+import { readCalendarImportBody } from "@genius/workspace-plugin-sdk/host/lib/calendar/import-store-utils";
+import { recipientInviteTimeZone } from "@genius/workspace-plugin-sdk/host/lib/calendar/invite-store";
+import { getEnv } from "@genius/workspace-plugin-sdk/host/lib/cloudflare";
+import { RequestBodyTooLargeError } from "@genius/workspace-plugin-sdk/host/lib/http/errors";
+import { readJsonBody } from "@genius/workspace-plugin-sdk/host/lib/http/request";
+import { getRequestTimeZone } from "@genius/workspace-plugin-sdk/host/lib/time/utils";
+import { appGate } from "@genius/workspace-plugin-sdk/host/lib/apps/gate";
 
 /** The Takeout importer batches by 256 Ki characters (not bytes) per request; the hard limit is 1 MiB of bytes. */
 const MAX_BODY_BYTES = 1024 * 1024;

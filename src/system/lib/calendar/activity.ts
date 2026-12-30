@@ -1,5 +1,5 @@
-import { recordOutsideInvitation } from "@mailflare/plugin-sdk/host/lib/activity/outside";
-import { recordActivities, recordActivity } from "@mailflare/plugin-sdk/host/lib/activity/record";
+import { recordOutsideInvitation } from "@genius/workspace-plugin-sdk/host/lib/activity/outside";
+import { recordActivities, recordActivity } from "@genius/workspace-plugin-sdk/host/lib/activity/record";
 import { readStoredAttendees } from "./stored-attendees";
 
 type Attendees = Parameters<typeof readStoredAttendees>[0];

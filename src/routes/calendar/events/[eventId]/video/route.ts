@@ -1,16 +1,16 @@
 import { and, eq } from "drizzle-orm";
 import { NextResponse } from "next/server";
-import { getDb } from "@mailflare/plugin-sdk/host/db";
-import { calendarEvents, meetingLinks } from "@mailflare/plugin-sdk/host/db/schema";
-import { appGate } from "@mailflare/plugin-sdk/host/lib/apps/gate";
-import { authorizeCalendarRequest, calendarKeyCanSendInvitations } from "@mailflare/plugin-sdk/host/lib/calendar/api-auth";
+import { getDb } from "@genius/workspace-plugin-sdk/host/db";
+import { calendarEvents, meetingLinks } from "@genius/workspace-plugin-sdk/host/db/schema";
+import { appGate } from "@genius/workspace-plugin-sdk/host/lib/apps/gate";
+import { authorizeCalendarRequest, calendarKeyCanSendInvitations } from "@genius/workspace-plugin-sdk/host/lib/calendar/api-auth";
 import { sendToAttendees } from "../../../../../system/lib/calendar/invite-delivery";
-import { createCalendarInvitation } from "@mailflare/plugin-sdk/host/lib/calendar/utils";
-import { getEnv } from "@mailflare/plugin-sdk/host/lib/cloudflare";
-import { sendEmail } from "@mailflare/plugin-sdk/host/lib/email/send";
-import { ensureMeetingLink, holdMeetingInvites } from "@mailflare/plugin-sdk/host/lib/meetings/service";
-import { MeetingError, withJoinLine } from "@mailflare/plugin-sdk/host/lib/meetings/utils";
-import { readJsonObject } from "@mailflare/plugin-sdk/host/lib/http/request";
+import { createCalendarInvitation } from "@genius/workspace-plugin-sdk/host/lib/calendar/utils";
+import { getEnv } from "@genius/workspace-plugin-sdk/host/lib/cloudflare";
+import { sendEmail } from "@genius/workspace-plugin-sdk/host/lib/email/send";
+import { ensureMeetingLink, holdMeetingInvites } from "@genius/workspace-plugin-sdk/host/lib/meetings/service";
+import { MeetingError, withJoinLine } from "@genius/workspace-plugin-sdk/host/lib/meetings/utils";
+import { readJsonObject } from "@genius/workspace-plugin-sdk/host/lib/http/request";
 import type { CalendarEventRouteParams } from "../types";
 
 /**

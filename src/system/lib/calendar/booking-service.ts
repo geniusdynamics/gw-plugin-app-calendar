@@ -1,12 +1,12 @@
 import { and, eq, inArray, isNull, lt, or, gt, ne, notInArray, sql } from "drizzle-orm";
-import { getDb } from "@mailflare/plugin-sdk/host/db";
-import { calendarEventOverrides, calendarEvents } from "@mailflare/plugin-sdk/host/db/schema";
-import { newId } from "@mailflare/plugin-sdk/host/lib/ids";
-import { dateFromZonedFields, zonedDateFields } from "@mailflare/plugin-sdk/host/lib/time/utils";
+import { getDb } from "@genius/workspace-plugin-sdk/host/db";
+import { calendarEventOverrides, calendarEvents } from "@genius/workspace-plugin-sdk/host/db/schema";
+import { newId } from "@genius/workspace-plugin-sdk/host/lib/ids";
+import { dateFromZonedFields, zonedDateFields } from "@genius/workspace-plugin-sdk/host/lib/time/utils";
 import { chunkIds } from "./chunks";
-import { parseCalendarRepeatDays, parseExcludedOccurrences } from "@mailflare/plugin-sdk/host/lib/calendar/recurrence";
-import { expandEvent, expandEventOccurrences } from "@mailflare/plugin-sdk/host/lib/calendar/rrule";
-import { OFF_CALENDAR_RESPONSES } from "@mailflare/plugin-sdk/host/lib/calendar/response-status";
+import { parseCalendarRepeatDays, parseExcludedOccurrences } from "@genius/workspace-plugin-sdk/host/lib/calendar/recurrence";
+import { expandEvent, expandEventOccurrences } from "@genius/workspace-plugin-sdk/host/lib/calendar/rrule";
+import { OFF_CALENDAR_RESPONSES } from "@genius/workspace-plugin-sdk/host/lib/calendar/response-status";
 
 /*
  * What Calendar offers other apps as `calendar.v1` (registered by extensions/plugin-app-calendar): which times a set of

@@ -1,5 +1,5 @@
-import type { CalendarRepeat } from "@mailflare/plugin-sdk/host/lib/calendar/types";
-import { createCalendarInvitation } from "@mailflare/plugin-sdk/host/lib/calendar/utils";
+import type { CalendarRepeat } from "@genius/workspace-plugin-sdk/host/lib/calendar/types";
+import { createCalendarInvitation } from "@genius/workspace-plugin-sdk/host/lib/calendar/utils";
 
 /** One side of a "this and following" split announcement: the stored row values the ICS is built from. */
 export type SplitAnnouncementSide = {

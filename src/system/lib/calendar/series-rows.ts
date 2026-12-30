@@ -1,6 +1,6 @@
 import { and, eq, gte, isNotNull, or } from "drizzle-orm";
-import type { getDb } from "@mailflare/plugin-sdk/host/db";
-import { calendarEvents } from "@mailflare/plugin-sdk/host/db/schema";
+import type { getDb } from "@genius/workspace-plugin-sdk/host/db";
+import { calendarEvents } from "@genius/workspace-plugin-sdk/host/db/schema";
 
 type Db = ReturnType<typeof getDb>;
 

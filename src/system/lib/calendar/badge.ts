@@ -1,7 +1,7 @@
 import { and, count, eq, gt, ne, or } from "drizzle-orm";
-import type { AppBadge } from "@mailflare/plugin-sdk";
-import { getDb } from "@mailflare/plugin-sdk/host/db";
-import { calendarEvents } from "@mailflare/plugin-sdk/host/db/schema";
+import type { AppBadge } from "@genius/workspace-plugin-sdk";
+import { getDb } from "@genius/workspace-plugin-sdk/host/db";
+import { calendarEvents } from "@genius/workspace-plugin-sdk/host/db/schema";
 
 /** Invitations still waiting for an answer, for events that are not over yet. */
 export async function waitingInvitationCount(ctx: Parameters<AppBadge>[0]): Promise<number> {

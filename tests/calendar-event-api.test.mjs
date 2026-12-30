@@ -12,23 +12,23 @@ after(() => rmSync(outDir, { recursive: true, force: true }));
 const state = {};
 globalThis.calendarEventApiTest = state;
 const stubs = {
-	"@mailflare/plugin-sdk/host/lib/activity/record": "export const recordActivity = async () => {}; export const recordActivities = async () => {}; export const isActivityOn = async () => {}; export const recordAccessDenied = async () => {}; export const markForwardDraft = async () => {}; export const recordForwardSent = async () => {}; export const recordEditSession = async () => {};",
-	"@mailflare/plugin-sdk/host/lib/activity/outside": "export const recordOutsideInvitation = async () => {};",
+	"@genius/workspace-plugin-sdk/host/lib/activity/record": "export const recordActivity = async () => {}; export const recordActivities = async () => {}; export const isActivityOn = async () => {}; export const recordAccessDenied = async () => {}; export const markForwardDraft = async () => {}; export const recordForwardSent = async () => {}; export const recordEditSession = async () => {};",
+	"@genius/workspace-plugin-sdk/host/lib/activity/outside": "export const recordOutsideInvitation = async () => {};",
 	"next/server": "export const NextResponse = Response;",
-	"@mailflare/plugin-sdk/host/db": "export const getDb = () => state.getDb();",
-	"@mailflare/plugin-sdk/host/lib/cloudflare": "export const getEnv = () => ({});",
-	"@mailflare/plugin-sdk/host/lib/apps/gate": "export const appGate = (_id, handler) => handler;",
-	"@mailflare/plugin-sdk/host/lib/apps/mail-app": "export const isEmailAppOn = async () => state.emailOn;",
-	"@mailflare/plugin-sdk/host/lib/calendar/api-auth": `
+	"@genius/workspace-plugin-sdk/host/db": "export const getDb = () => state.getDb();",
+	"@genius/workspace-plugin-sdk/host/lib/cloudflare": "export const getEnv = () => ({});",
+	"@genius/workspace-plugin-sdk/host/lib/apps/gate": "export const appGate = (_id, handler) => handler;",
+	"@genius/workspace-plugin-sdk/host/lib/apps/mail-app": "export const isEmailAppOn = async () => state.emailOn;",
+	"@genius/workspace-plugin-sdk/host/lib/calendar/api-auth": `
 		export const authorizeCalendarRequest = async (_env, _request, scope) => {
 			state.scope = scope;
 			return { user: { id: "user-1" }, key: null, error: state.authError };
 		};
 		export const calendarKeyCanSendInvitations = () => state.canSend;
 	`,
-	"@mailflare/plugin-sdk/host/lib/email/send": "export const sendEmail = async (_env, input) => state.send(input);",
-	"@mailflare/plugin-sdk/host/lib/deliverability/suppression": "export const assertInviteesAllowed = async () => {};",
-	"@mailflare/plugin-sdk/host/lib/meetings/service": `
+	"@genius/workspace-plugin-sdk/host/lib/email/send": "export const sendEmail = async (_env, input) => state.send(input);",
+	"@genius/workspace-plugin-sdk/host/lib/deliverability/suppression": "export const assertInviteesAllowed = async () => {};",
+	"@genius/workspace-plugin-sdk/host/lib/meetings/service": `
 		export const cancelMeetingForEvent = async () => {};
 		export const ensureMeetingLink = () => {};
 		export const findMeetingByRequest = () => {};
@@ -52,7 +52,7 @@ await build({
 	plugins: [{
 		name: "calendar-route-test",
 		setup(builder) {
-			builder.onResolve({ filter: /^(next\/server|@mailflare\/plugin-sdk\/host\/)/ }, ({ path }) =>
+			builder.onResolve({ filter: /^(next\/server|@genius\/workspace-plugin-sdk\/host\/)/ }, ({ path }) =>
 				Object.hasOwn(stubs, path) ? { path, namespace: "route-test" } : undefined);
 			builder.onLoad({ filter: /.*/, namespace: "route-test" }, ({ path }) =>
 				({ contents: `const state = globalThis.calendarEventApiTest;\n${stubs[path]}` }));

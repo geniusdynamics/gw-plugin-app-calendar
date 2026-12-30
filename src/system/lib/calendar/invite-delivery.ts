@@ -1,4 +1,4 @@
-import { isEmailAppOn } from "@mailflare/plugin-sdk/host/lib/apps/mail-app";
+import { isEmailAppOn } from "@genius/workspace-plugin-sdk/host/lib/apps/mail-app";
 
 /**
  * Sends one message per attendee and returns the addresses that failed, so a saved event is never reported as a failed request.
